@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fernando Espí Forcén, MD, PhD | Psychiatrist in Belmont, MA</title>
+<meta name="description" content="Fernando Espí Forcén, MD, PhD. Psychiatrist and psychotherapist in Belmont, MA. Depression, anxiety, PTSD, and advanced treatments including TMS, ketamine-assisted therapy, and psychedelic integration.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..700,50&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EBEAE2;
+    --paper-deep:#E2E1D6;
+    --ink:#243129;
+    --ink-soft:#4A574E;
+    --rubric:#9C2B23;
+    --gold:#A5813C;
+    --rule:rgba(36,49,41,.18);
+    --maxw:1060px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Newsreader',Georgia,serif;
+    font-size:19px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    display:flex;flex-direction:column;
+  }
+  ::selection{background:var(--rubric);color:var(--paper)}
+  .mono{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase}
+  a{color:var(--rubric)}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--rubric);outline-offset:3px}
+
+  /* ---------- header & tab nav ---------- */
+  header{border-bottom:1px solid var(--rule);background:var(--paper);position:sticky;top:0;z-index:10}
+  .header-inner{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+    max-width:var(--maxw);margin:0 auto;padding:20px 24px;
+  }
+  .wordmark{font-family:'Fraunces',serif;font-weight:600;font-size:1.05rem;text-decoration:none;color:var(--ink);border:none}
+  .wordmark span{color:var(--ink-soft);font-weight:400}
+  nav.tabs{display:flex;gap:4px;flex-wrap:wrap}
+  nav.tabs a{
+    font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-soft);text-decoration:none;padding:10px 14px;border-bottom:2px solid transparent;
+    transition:color .15s ease,border-color .15s ease;
+  }
+  nav.tabs a:hover{color:var(--rubric)}
+  nav.tabs a.active{color:var(--rubric);border-bottom-color:var(--rubric)}
+  @media(max-width:720px){
+    .header-inner{justify-content:center;text-align:center}
+    nav.tabs{justify-content:center}
+  }
+
+  /* ---------- page scaffolding ---------- */
+  main{flex:1}
+  .page{display:none}
+  .page.active{display:block;animation:fadein .45s ease}
+  @keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:72px 24px}
+  .band{border-top:1px solid var(--rule)}
+  .band-deep{background:var(--paper-deep);border-top:1px solid var(--rule)}
+  .section-label{color:var(--gold);margin-bottom:32px;display:flex;align-items:center;gap:14px}
+  .section-label::after{content:"";flex:1;height:1px;background:var(--rule)}
+  h1{
+    font-family:'Fraunces',serif;font-weight:420;
+    font-size:clamp(2.3rem,5.2vw,4.1rem);
+    line-height:1.06;letter-spacing:-.015em;max-width:16ch;
+  }
+  h1 em{font-style:italic;color:var(--rubric)}
+  h2{
+    font-family:'Fraunces',serif;font-weight:440;
+    font-size:clamp(1.65rem,3vw,2.3rem);line-height:1.15;letter-spacing:-.01em;
+    max-width:24ch;margin-bottom:24px;
+  }
+  p + p{margin-top:1.1em}
+  .lede{max-width:54ch;font-size:1.16rem;color:var(--ink-soft)}
+
+  .btn{
+    font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+    text-decoration:none;padding:15px 26px;border-radius:2px;display:inline-block;
+    transition:background .18s ease,color .18s ease;
+  }
+  .btn-solid{background:var(--rubric);color:var(--paper)}
+  .btn-solid:hover{background:#7E211B}
+  .btn-ghost{border:1px solid var(--ink);color:var(--ink)}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px;align-items:center}
+  .cta-note{font-style:italic;color:var(--ink-soft);font-size:.95rem}
+
+  /* ---------- hero with portrait ---------- */
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(170px,30vw,320px);gap:clamp(28px,5vw,64px);align-items:center}
+  .portrait-frame{position:relative;justify-self:end}
+  .portrait{
+    display:block;width:100%;max-width:320px;height:auto;
+    border:1px solid var(--rule);
+  }
+  .portrait-frame::after{
+    content:"";position:absolute;inset:14px -14px -14px 14px;
+    border:1px solid var(--gold);z-index:-1;
+  }
+  .portrait-caption{
+    font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-soft);margin-top:22px;text-align:right;
+  }
+  @media(max-width:520px){
+    .hero-grid{grid-template-columns:1fr;gap:44px}
+    .portrait-frame{justify-self:start;margin-top:6px}
+    .portrait-caption{text-align:left}
+  }
+
+  /* ---------- marginalia ---------- */
+  .with-margin{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:56px}
+  .marginal{
+    font-size:.92rem;line-height:1.5;color:var(--ink-soft);font-style:italic;
+    border-left:2px solid var(--rubric);padding-left:14px;margin-bottom:32px;
+  }
+  .marginal .asterisk{color:var(--rubric);font-style:normal;font-family:'Fraunces',serif;font-size:1.1rem;margin-right:4px}
+  sup.fn{color:var(--rubric);font-family:'Fraunces',serif;font-weight:600;font-style:normal}
+  @media(max-width:860px){
+    .with-margin{grid-template-columns:1fr;gap:0}
+    .margin-col{margin-top:32px;border-top:1px dashed var(--rule);padding-top:26px}
+  }
+
+  /* ---------- help grid (home) ---------- */
+  .help-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:8px}
+  .help-cell{background:var(--paper);padding:26px 24px}
+  .band-deep .help-cell{background:var(--paper-deep)}
+  .help-cell h3{font-family:'Fraunces',serif;font-weight:520;font-size:1.12rem;margin-bottom:8px}
+  .help-cell p{font-size:.98rem;color:var(--ink-soft);line-height:1.5}
+
+  /* ---------- experience timeline ---------- */
+  .xp{list-style:none;margin-top:6px}
+  .xp li{display:grid;grid-template-columns:130px 1fr;gap:24px;padding:22px 0;border-bottom:1px dashed var(--rule)}
+  .xp li:last-child{border-bottom:none}
+  .xp .when{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);padding-top:7px}
+  .xp h3{font-family:'Fraunces',serif;font-weight:520;font-size:1.15rem;margin-bottom:4px}
+  .xp p{font-size:1rem;color:var(--ink-soft);line-height:1.55}
+  @media(max-width:560px){.xp li{grid-template-columns:1fr;gap:4px}}
+
+  /* ---------- publications ---------- */
+  .pub-year{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:44px 0 6px;display:flex;align-items:center;gap:14px}
+  .pub-year::after{content:"";flex:1;height:1px;background:var(--rule)}
+  .pub-year:first-of-type{margin-top:8px}
+  .pub{padding:18px 0;border-bottom:1px dashed var(--rule)}
+  .pub:last-child{border-bottom:none}
+  .pub h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.12rem;line-height:1.35;margin-bottom:5px}
+  .pub h3 a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule);transition:border-color .15s ease,color .15s ease}
+  .pub h3 a:hover{color:var(--rubric);border-color:var(--rubric)}
+  .pub .meta{font-size:.92rem;color:var(--ink-soft);font-style:italic}
+  .pub .meta .tag{font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--rubric);margin-left:8px}
+
+  .book-card{border:1px solid var(--rule);padding:28px;margin-bottom:18px;background:var(--paper)}
+  .book-card h3{font-family:'Fraunces',serif;font-weight:520;font-size:1.35rem;line-height:1.25;margin-bottom:6px}
+  .book-card .meta{font-size:.92rem;color:var(--ink-soft);font-style:italic;margin-bottom:10px}
+  .book-card p{font-size:1rem;color:var(--ink-soft)}
+
+  /* ---------- contact ---------- */
+  .contact-band{background:var(--ink);color:var(--paper)}
+  .contact-band .section-label{color:var(--gold)}
+  .contact-band .section-label::after{background:rgba(235,234,226,.25)}
+  .contact-band h1,.contact-band h2{color:var(--paper)}
+  .contact-band p{color:rgba(235,234,226,.78)}
+  .phone-link{
+    font-family:'Fraunces',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:420;
+    color:var(--paper);text-decoration:none;display:inline-block;margin-top:24px;
+    border-bottom:2px solid var(--rubric);padding-bottom:2px;
+  }
+  .phone-link:hover{color:#fff;border-color:var(--gold)}
+  .contact-band .btn-ghost{border-color:rgba(235,234,226,.5);color:var(--paper)}
+  .contact-band .btn-ghost:hover{background:var(--paper);color:var(--ink)}
+  .fee-strip{
+    border-top:1px solid rgba(235,234,226,.2);border-bottom:1px solid rgba(235,234,226,.2);
+    margin-top:52px;padding:34px 0;display:flex;flex-wrap:wrap;gap:20px 56px;align-items:baseline;
+  }
+  .fee-amount{font-family:'Fraunces',serif;font-size:clamp(2rem,4.5vw,3rem);font-weight:440;color:var(--paper)}
+  .fee-amount span{font-family:'Newsreader',serif;font-size:1rem;color:rgba(235,234,226,.65);font-style:italic}
+  .fee-terms{max-width:46ch;font-size:.98rem;color:rgba(235,234,226,.78);line-height:1.55}
+  .fee-terms strong{color:var(--paper);font-weight:600}
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:40px;margin-top:52px}
+  .contact-grid h3{font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+  .contact-grid ul{list-style:none}
+  .contact-grid li{padding:6px 0;border-bottom:1px dashed rgba(235,234,226,.2);font-size:1rem;color:rgba(235,234,226,.85)}
+  .contact-grid li:last-child{border-bottom:none}
+
+  footer{background:var(--ink);color:rgba(235,234,226,.55);border-top:1px solid rgba(235,234,226,.15)}
+  footer .wrap{padding:26px 24px;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;font-size:.85rem}
+  footer a{color:rgba(235,234,226,.75)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="wordmark" href="#home" data-nav="home">Fernando Espí Forcén <span>MD, PhD</span></a>
+    <nav class="tabs" aria-label="Main navigation">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#experience" data-nav="experience">Experience</a>
+      <a href="#publications" data-nav="publications">Publications</a>
+      <a href="#podcast" data-nav="podcast">Podcast</a>
+      <a href="#contact" data-nav="contact">Get in Touch</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ==================== HOME ==================== -->
+<div class="page" id="page-home">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="section-label mono" style="margin-bottom:26px">Psychiatry &amp; Psychotherapy · Belmont, MA &amp; Online</p>
+        <h1>Psychiatry for <em>humans</em>, practiced by one.</h1>
+        <p class="lede" style="margin-top:28px">I'm a psychiatrist at McLean Hospital and a Harvard Medical School faculty member, with a small private practice for people who want to understand themselves, not just manage their symptoms.</p>
+        <div class="cta-row">
+          <a class="btn btn-solid" href="tel:+16179259175">Call (617) 925-9175</a>
+          <a class="btn btn-ghost" href="#contact" data-nav="contact">Book a free consult</a>
+          <span class="cta-note">The first 15 minutes are on me.</span>
+        </div>
+      </div>
+      <div class="portrait-frame">
+        <img class="portrait" src="data:image/jpeg;base64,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" alt="Fernando Espí Forcén, MD, PhD, in his Belmont office" width="320" height="400">
+        <p class="portrait-caption">Fernando Espí Forcén, MD, PhD</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="band">
+    <div class="wrap with-margin">
+      <div>
+        <p class="section-label mono">The approach</p>
+        <h2>Warm, collaborative, and non-directive. Mostly in that order.</h2>
+        <p>My work draws from medicine, psychoanalysis, philosophy, and humanism.<sup class="fn">*</sup> I'm interested in how your history, your dreams, and your inner world shape the way you experience yourself. In practice that means I listen more than I lecture, and we figure things out together.</p>
+        <p>Many of the people I work with are thoughtful, high-functioning professionals who have already tried therapy and medications and still feel stuck. For them, I combine humanistic psychotherapy with advanced psychopharmacology, and when appropriate, interventional treatments such as TMS, ketamine-assisted therapy, and psychedelic integration.<sup class="fn">†</sup></p>
+        <p>Sessions are available in English, Spanish, and Italian.<sup class="fn">‡</sup></p>
+      </div>
+      <aside class="margin-col" aria-label="Margin notes">
+        <p class="marginal"><span class="asterisk">*</span>My PhD examined how the Late Middle Ages treated mental illness. I'm pleased to report the field has improved considerably since then.</p>
+        <p class="marginal"><span class="asterisk">†</span>"Advanced" as in carefully researched frontier treatments. Not as in improvised.</p>
+        <p class="marginal"><span class="asterisk">‡</span>Existential questions accepted in all three languages.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band-deep">
+    <div class="wrap">
+      <p class="section-label mono">What I treat</p>
+      <h2>Depression and anxiety are my specialties. Life is my subject.</h2>
+      <div class="help-grid">
+        <div class="help-cell"><h3>Depression</h3><p>From the persistent low-grade kind to the kind that stops everything, including cases that haven't responded to prior treatment.</p></div>
+        <div class="help-cell"><h3>Anxiety</h3><p>The worry that arrives early, stays late, and rarely brings anything useful with it.</p></div>
+        <div class="help-cell"><h3>Trauma &amp; PTSD</h3><p>Trauma-focused work that respects your pace and your history.</p></div>
+        <div class="help-cell"><h3>Feeling stuck</h3><p>You've tried therapy. You've tried medications. Something is still not moving. That's where I like to start.</p></div>
+        <div class="help-cell"><h3>Grief &amp; transitions</h3><p>Loss and new chapters deserve more than a timetable. We take the time it takes.</p></div>
+        <div class="help-cell"><h3>Advanced treatments</h3><p>TMS, ketamine-assisted therapy, psychedelic integration, and ECT coordination when appropriate, grounded in active research.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap with-margin">
+      <div>
+        <p class="section-label mono">About Fernando</p>
+        <h2>A humanistic psychiatrist, in the fullest sense of the word.<sup class="fn">§</sup></h2>
+        <p>I grew up in Murcia, Spain, and came to the United States for residency. I planned to train and go home. Instead I fell in love with the country, then with an American, and stayed.<sup class="fn">*</sup> Today my life is here in Massachusetts, with regular trips back to Spain to see my family, who remain under the impression that Boston is very cold. They are correct.</p>
+        <p>Outside the office I'm a reader, a sailor, a devoted horror movie fan, and above all a family man. I also host a podcast, <em>El Último Humanista</em>, where I get to talk about psychiatry, life, travel, and whatever else I'm curious about that week.<sup class="fn">†</sup></p>
+        <p>Why does any of this matter to you? Because humanistic psychiatry means paying attention to a whole person: your story, your culture, your passions, your people. I try to practice the way I live.</p>
+        <div class="cta-row" style="margin-top:30px">
+          <a class="btn btn-ghost" href="#experience" data-nav="experience">See full experience</a>
+          <a class="btn btn-ghost" href="#publications" data-nav="publications">Browse publications</a>
+        </div>
+      </div>
+      <aside class="margin-col" aria-label="Margin notes">
+        <p class="marginal"><span class="asterisk">§</span>The kind who believes a good book, a day on the water, and a great scary movie are all legitimate forms of self-care.</p>
+        <p class="marginal"><span class="asterisk">*</span>Roughly in that order.</p>
+        <p class="marginal"><span class="asterisk">†</span>If you want to discuss your favorite horror film in session, that part is free.</p>
+      </aside>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== EXPERIENCE ==================== -->
+<div class="page" id="page-experience">
+  <div class="wrap">
+    <p class="section-label mono" style="margin-bottom:26px">Experience</p>
+    <h1>Two decades, two continents, one specialty.</h1>
+    <p class="lede" style="margin-top:28px">From Murcia to Cleveland, Chicago, New York, and Boston. Every stop added a tool, a language, or a question worth keeping.</p>
+  </div>
+
+  <section class="band">
+    <div class="wrap with-margin">
+      <div>
+        <p class="section-label mono">Current roles</p>
+        <ul class="xp">
+          <li>
+            <span class="when">2025 – Now</span>
+            <div>
+              <h3>Medical Director, Depression Residential Treatment Program</h3>
+              <p>McLean Hospital, Lincoln Residence. Leading a program focused on innovative depression treatments, including accelerated TMS and psychedelic psychotherapy.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2023 – Now</span>
+            <div>
+              <h3>Psychiatrist, McLean Hospital</h3>
+              <p>Joined McLean working in the trauma and dissociative disorders program and the TMS suite, specializing in psychedelics and transcranial magnetic stimulation.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">Faculty</span>
+            <div>
+              <h3>Harvard Medical School</h3>
+              <p>Teaching faculty and educator with the MGH/McLean psychiatry residency program.<sup class="fn">*</sup></p>
+            </div>
+          </li>
+          <li>
+            <span class="when">Private</span>
+            <div>
+              <h3>Private Practice, Belmont, MA</h3>
+              <p>Psychotherapy and psychopharmacology for individuals who want to better understand themselves. In person and online across Massachusetts.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <aside class="margin-col" aria-label="Margin notes">
+        <p class="marginal"><span class="asterisk">*</span>He also spends his days convincing future psychiatrists that the humanities are not optional equipment.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band-deep">
+    <div class="wrap with-margin">
+      <div>
+        <p class="section-label mono">Clinical history</p>
+        <ul class="xp">
+          <li>
+            <span class="when">Boston</span>
+            <div>
+              <h3>Attending Psychiatrist, Massachusetts General Hospital</h3>
+              <p>Consultation psychiatry and teaching, with an appointment at Harvard Medical School.</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">2015 – 2020</span>
+            <div>
+              <h3>Assistant Professor of Psychiatry, Rush University Medical Center</h3>
+              <p>Consultation-liaison psychiatrist in Chicago, with a particular focus on patients in need of liver and kidney transplants.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <aside class="margin-col" aria-label="Margin notes">
+        <p class="marginal"><span class="asterisk">*</span>Cleveland, Chicago, New York, Boston. He collects psychiatry departments the way other people collect fridge magnets.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="section-label mono">Training &amp; education</p>
+      <ul class="xp">
+        <li>
+          <span class="when">Fellowship</span>
+          <div>
+            <h3>Psycho-Oncology &amp; Psychosomatic Medicine</h3>
+            <p>Memorial Sloan Kettering Cancer Center, New York City.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">Fellowship</span>
+          <div>
+            <h3>Child &amp; Adolescent Psychiatry</h3>
+            <p>The University of Chicago, where he also founded The Journal of Humanistic Psychiatry.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">Residency</span>
+          <div>
+            <h3>General Psychiatry</h3>
+            <p>MetroHealth Medical Center, Cleveland, Ohio.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">PhD</span>
+          <div>
+            <h3>University of Murcia: "Demons, Fast and Death"</h3>
+            <p>A dissertation on mental health in the Late Middle Ages, combining psychiatry and art history. Awarded best PhD in the health sciences program for 2015-16.</p>
+          </div>
+        </li>
+        <li>
+          <span class="when">MD</span>
+          <div>
+            <h3>University of Murcia, Spain</h3>
+            <p>Where it all began, in his hometown.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band-deep">
+    <div class="wrap">
+      <p class="section-label mono">Beyond the clinic</p>
+      <div class="help-grid">
+        <div class="help-cell"><h3>Founding Editor</h3><p>The Journal of Humanistic Psychiatry, bridging the gap between the humanities and psychiatry.</p></div>
+        <div class="help-cell"><h3>Author</h3><p>Monsters, Demons and Psychopaths: Psychiatry and Horror Film (Routledge), plus 20+ peer-reviewed articles.</p></div>
+        <div class="help-cell"><h3>Podcast Host</h3><p>El Último Humanista, a Spanish-language psychiatry podcast with more than 10,000 subscribers.</p></div>
+        <div class="help-cell"><h3>Speaker</h3><p>Presentations at major academic meetings including the APA, WPA, APM, AACAP, and AAAP.</p></div>
+      </div>
+      <div class="cta-row" style="margin-top:38px">
+        <a class="btn btn-ghost" href="#publications" data-nav="publications">See all publications</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== PUBLICATIONS ==================== -->
+<div class="page" id="page-publications">
+  <div class="wrap with-margin">
+    <div>
+      <p class="section-label mono" style="margin-bottom:26px">Publications</p>
+      <h1>Demons, akathisia, and everything in between.</h1>
+      <p class="lede" style="margin-top:28px">Peer-reviewed work spanning psycho-oncology, medical history, suicide prevention, and the psychiatry of horror film, published in journals including The Lancet Psychiatry, the American Journal of Psychiatry, and the British Journal of Psychiatry.<sup class="fn">*</sup></p>
+    </div>
+    <aside class="margin-col" aria-label="Margin notes">
+      <p class="marginal"><span class="asterisk">*</span>Yes, several of these are about demons. It was for the PhD. The demons were historical.</p>
+    </aside>
+  </div>
+
+  <section class="band-deep">
+    <div class="wrap">
+      <p class="section-label mono">Books</p>
+      <div class="book-card">
+        <h3>Monsters, Demons and Psychopaths: Psychiatry and Horror Film</h3>
+        <p class="meta">Routledge / Taylor &amp; Francis, 2016</p>
+        <p>How horror cinema has borrowed from, distorted, and occasionally illuminated psychiatric knowledge, and how the genre can be used to teach psychopathology. Reviewers describe it as "a delicious book."</p>
+      </div>
+      <div class="book-card">
+        <h3>Psychiatry Quixotes</h3>
+        <p class="meta">Book</p>
+        <p>Fernando's second book, continuing his long-running project of keeping psychiatry humanistic, curious, and slightly literary.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <p class="section-label mono">Peer-reviewed articles &amp; chapters</p>
+
+      <p class="pub-year">2022</p>
+      <div class="pub">
+        <h3>Folie à Famille: An Atypical Presentation of Eczema in a Family</h3>
+        <p class="meta">Journal of the Academy of Consultation-Liaison Psychiatry</p>
+      </div>
+
+      <p class="pub-year">2018</p>
+      <div class="pub">
+        <h3><a href="https://www.researchgate.net/publication/325875676_Corrigendum_to_Antidepressants_appear_safe_in_patients_with_carcinoid_tumor_Results_of_a_retrospective_review_YEJSO_44_6_June_2018_744-749" target="_blank" rel="noopener">Antidepressants Appear Safe in Patients with Carcinoid Tumor: Results of a Retrospective Review</a></h3>
+        <p class="meta">European Journal of Surgical Oncology</p>
+      </div>
+      <div class="pub">
+        <h3><a href="https://www.researchgate.net/publication/325234327_The_Darkness_at_the_End_of_Life_Suicide_in_Palliative_Care_Settings" target="_blank" rel="noopener">The Darkness at the End of Life: Suicide in Palliative Care Settings</a></h3>
+        <p class="meta">Book chapter<span class="tag">Chapter</span></p>
+      </div>
+      <div class="pub">
+        <h3><a href="https://www.researchgate.net/publication/325243783_Neurobiology_of_Suicide" target="_blank" rel="noopener">Neurobiology of Suicide</a></h3>
+        <p class="meta">Book chapter<span class="tag">Chapter</span></p>
+      </div>
+
+      <p class="pub-year">2016</p>
+      <div class="pub">
+        <h3><a href="https://www.researchgate.net/publication/306243484_Antipsychotic-induced_Akathisia_in_cancer_settings" target="_blank" rel="noopener">Antipsychotic-Induced Akathisia in Cancer Settings</a></h3>
+        <p class="meta">Psycho-Oncology</p>
+      </div>
+
+      <p class="pub-year">2015</p>
+      <div class="pub">
+        <h3><a href="https://www.researchgate.net/publication/287203498_Ars_Moriendi_Coping_with_death_in_the_Late_Middle_Ages" target="_blank" rel="noopener">Ars Moriendi: Coping with Death in the Late Middle Ages</a></h3>
+        <p class="meta">Palliative and Supportive Care</p>
+      </div>
+      <div class="pub">
+        <h3><a href="https://www.researchgate.net/publication/279731344_The_Practice_of_Holy_Fasting_in_the_Late_Middle_Ages" target="_blank" rel="noopener">The Practice of Holy Fasting in the Late Middle Ages</a></h3>
+        <p class="meta">The Journal of Nervous and Mental Disease</p>
+      </div>
+      <div class="pub">
+        <h3><a href="https://www.researchgate.net/publication/278789871_Antipsychotic-induced_akathisia_in_delirium_A_systematic_review" target="_blank" rel="noopener">Antipsychotic-Induced Akathisia in Delirium: A Systematic Review</a></h3>
+        <p class="meta">Palliative and Supportive Care</p>
+      </div>
+
+      <p class="pub-year">2014</p>
+      <div class="pub">
+        <h3><a href="https://www.researchgate.net/publication/268752232_The_horror_the_horror_stigma_on_screen" target="_blank" rel="noopener">The Horror, the Horror: Stigma on Screen</a></h3>
+        <p class="meta">The Lancet Psychiatry</p>
+      </div>
+      <div class="pub">
+        <h3><a href="https://www.researchgate.net/publication/274357171_Symeon_the_Holy_Fool_patron_of_the_mentally_ill_-_psychiatry_and_sacred_texts" target="_blank" rel="noopener">Symeon the Holy Fool: Patron of the Mentally Ill</a></h3>
+        <p class="meta">The British Journal of Psychiatry</p>
+      </div>
+      <div class="pub">
+        <h3><a href="https://www.researchgate.net/publication/265558484_Demonic_Possessions_and_Mental_Illness_Discussion_of_selected_cases_in_Late_Medieval_Hagiographical_Literature" target="_blank" rel="noopener">Demonic Possessions and Mental Illness: Discussion of Selected Cases in Late Medieval Hagiographical Literature</a></h3>
+        <p class="meta">Early Science and Medicine</p>
+      </div>
+      <div class="pub">
+        <h3><a href="https://www.researchgate.net/publication/264010012_Horror_films_and_psychiatry" target="_blank" rel="noopener">Horror Films and Psychiatry</a></h3>
+        <p class="meta">Australasian Psychiatry</p>
+      </div>
+      <div class="pub">
+        <h3><a href="https://www.researchgate.net/publication/263571524_Holding_on_and_letting_go_Acculturation_versus_biculturalism_among_international_medical_graduates_in_residency_training" target="_blank" rel="noopener">Holding On and Letting Go: Acculturation Versus Biculturalism Among International Medical Graduates in Residency Training</a></h3>
+        <p class="meta">International Journal of Culture and Mental Health</p>
+      </div>
+
+      <p class="pub-year">2013</p>
+      <div class="pub">
+        <h3><a href="https://www.researchgate.net/publication/258134546_Detecting_Substance_Abuse_in_the_Emergency_Department_A_10-Year_Comparative_Study" target="_blank" rel="noopener">Detecting Substance Abuse in the Emergency Department: A 10-Year Comparative Study</a></h3>
+        <p class="meta">ISRN Emergency Medicine</p>
+      </div>
+      <div class="pub">
+        <h3><a href="https://www.researchgate.net/publication/236096987_Anorexia_Mirabilis_The_Practice_of_Fasting_by_Saint_Catherine_of_Siena_in_the_Late_Middle_Ages" target="_blank" rel="noopener">Anorexia Mirabilis: The Practice of Fasting by Saint Catherine of Siena in the Late Middle Ages</a></h3>
+        <p class="meta">American Journal of Psychiatry</p>
+      </div>
+      <div class="pub">
+        <h3><a href="https://www.researchgate.net/publication/236046977_Does_Systemic_Inflammation_Play_a_Role_in_Pediatric_Psychosis" target="_blank" rel="noopener">Does Systemic Inflammation Play a Role in Pediatric Psychosis?</a></h3>
+        <p class="meta">Clinical Schizophrenia &amp; Related Psychoses</p>
+      </div>
+      <div class="pub">
+        <h3><a href="https://www.researchgate.net/publication/236920466_Schizencephaly_and_Borderline_Personality_Disorder" target="_blank" rel="noopener">Schizencephaly and Borderline Personality Disorder</a></h3>
+        <p class="meta">The Journal of Neuropsychiatry and Clinical Neurosciences</p>
+      </div>
+
+      <p class="pub-year">2012</p>
+      <div class="pub">
+        <h3><a href="https://www.researchgate.net/publication/230770152_Biperiden_Dependence_Case_Report_and_Literature_Review" target="_blank" rel="noopener">Biperiden Dependence: Case Report and Literature Review</a></h3>
+        <p class="meta">Case Reports in Psychiatry</p>
+      </div>
+      <div class="pub">
+        <h3><a href="https://www.researchgate.net/publication/51900791_Varenicline_Precipitating_Psychosis_in_a_Patient_with_no_Previous_Psychiatric_History_A_Case_Report_of_a_Spanish_Patient_Who_was_Later_Diagnosed_with_Paranoid_Personality_Disorder" target="_blank" rel="noopener">Varenicline Precipitating Psychosis in a Patient with No Previous Psychiatric History</a></h3>
+        <p class="meta">Clinical Schizophrenia &amp; Related Psychoses</p>
+      </div>
+
+      <p class="pub-year">2010</p>
+      <div class="pub">
+        <h3><a href="https://www.researchgate.net/publication/47413325_Dissociative_symptoms_in_patients_with_mood_and_anxiety_disorders" target="_blank" rel="noopener">Dissociative Symptoms in Patients with Mood and Anxiety Disorders</a></h3>
+        <p class="meta">Rivista di Psichiatria</p>
+      </div>
+      <div class="pub">
+        <h3><a href="https://www.researchgate.net/publication/400134203_Presenza_di_elementi_dissociativi_in_pazienti_con_disturbi_dell'umore_e_disturbi_d'ansia" target="_blank" rel="noopener">Presenza di Elementi Dissociativi in Pazienti con Disturbi dell'Umore e Disturbi d'Ansia</a></h3>
+        <p class="meta">Rivista di Psichiatria<span class="tag">In Italian</span></p>
+      </div>
+
+      <p class="pub-year">2009</p>
+      <div class="pub">
+        <h3><a href="https://www.researchgate.net/publication/247140806_P2g010_Dissociative_symptoms_in_patients_with_mood_and_anxiety_disorders_and_potential_correlation_to_antidepressant_response" target="_blank" rel="noopener">Dissociative Symptoms in Patients with Mood and Anxiety Disorders and Potential Correlation to Antidepressant Response</a></h3>
+        <p class="meta">European Neuropsychopharmacology<span class="tag">Conference abstract</span></p>
+      </div>
+
+      <div class="cta-row" style="margin-top:48px">
+        <a class="btn btn-ghost" href="https://www.researchgate.net/profile/Fernando-Espi-Forcen" target="_blank" rel="noopener">Full profile on ResearchGate</a>
+        <span class="cta-note">Plus regular essays in Psychiatric Times and the Journal of Humanistic Psychiatry.</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== PODCAST ==================== -->
+<div class="page" id="page-podcast">
+  <div class="wrap with-margin">
+    <div>
+      <p class="section-label mono" style="margin-bottom:26px">Podcast</p>
+      <h1>El Último Humanista</h1>
+      <p class="lede" style="margin-top:28px">A show about psychiatry, psychology, philosophy, history, cinema, music, art, travel, and life. In other words, a show about being human, hosted by someone who studies it for a living.</p>
+      <p class="mono" style="color:var(--rubric);margin-top:26px">⁂ &nbsp;Episodes are in Spanish</p>
+      <div class="cta-row" style="margin-top:30px">
+        <a class="btn btn-solid" href="https://open.spotify.com/show/6EfbA0K2u6RQrcj9YGZ2fj" target="_blank" rel="noopener">Listen on Spotify</a>
+        <a class="btn btn-ghost" href="https://www.ivoox.com/en/podcast-ultimo-humanista_sq_f1821057_1.html" target="_blank" rel="noopener">Listen on iVoox</a>
+      </div>
+    </div>
+    <aside class="margin-col" aria-label="Margin notes">
+      <p class="marginal"><span class="asterisk">*</span>The last humanist. The title is aspirational, the humanism is not.</p>
+      <p class="marginal"><span class="asterisk">†</span>Don't speak Spanish? Consider it exposure therapy.</p>
+    </aside>
+  </div>
+
+  <section class="band-deep">
+    <div class="wrap">
+      <p class="section-label mono">What you'll hear</p>
+      <h2>Psychiatry, life, travel, and everything Fernando is curious about that week.</h2>
+      <div class="help-grid">
+        <div class="help-cell"><h3>Psychiatry &amp; the mind</h3><p>Trauma, sleep, hallucinations, catatonia, psychedelics, Carl Rogers, and whether you should ask an AI for therapy advice.</p></div>
+        <div class="help-cell"><h3>History &amp; art</h3><p>From Julio César to Picasso to medieval monsters, often with his twin brother Carlos, an art history professor at the University of Murcia.</p></div>
+        <div class="help-cell"><h3>Travel &amp; food</h3><p>Road trips along the Pacific coast, routes through Castilla y León, paella debates, and the eternal question of where to eat next.</p></div>
+        <div class="help-cell"><h3>Life itself</h3><p>Sailing, music, cinema, meditation, and conversations with friends and family, including his father, a physician of 45 years, and his grandfather, a retired military officer.</p></div>
+      </div>
+      <div class="cta-row" style="margin-top:38px">
+        <span class="cta-note">A family affair: guests have included his brother, his father, and his grandfather. Booking is competitive at the dinner table.</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== GET IN TOUCH ==================== -->
+<div class="page" id="page-contact">
+  <div class="contact-band">
+    <div class="wrap">
+      <p class="section-label mono" style="margin-bottom:26px">Get in Touch</p>
+      <h1 style="color:var(--paper)">Fifteen free minutes to see if we're a good fit.</h1>
+      <p class="lede" style="margin-top:28px;color:rgba(235,234,226,.78)">No forms, no portals, no phone tree. Call or email, and we'll talk about what's going on and whether I'm the right person to help.</p>
+      <a class="phone-link" href="tel:+16179259175">(617) 925-9175</a>
+      <div class="cta-row">
+        <a class="btn btn-ghost" href="mailto:fespiforcen@gmail.com">Email Fernando</a>
+      </div>
+
+      <div class="fee-strip">
+        <p class="fee-amount">$600 <span>/ standard visit</span></p>
+        <p class="fee-terms"><strong>Insurance is not accepted.</strong> A bill is provided that you may submit to your insurance for possible reimbursement, though coverage cannot be guaranteed. The 15-minute consultation is always free.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div>
+          <h3>Where &amp; how</h3>
+          <ul>
+            <li>In person in Belmont, MA</li>
+            <li>Online across Massachusetts</li>
+            <li>English · Español · Italiano</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Payment</h3>
+          <ul>
+            <li>Cash or check</li>
+            <li>Mastercard &amp; Visa</li>
+            <li>Zelle</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What to expect</h3>
+          <ul>
+            <li>A real conversation, not an intake script</li>
+            <li>A collaborative plan, built together</li>
+            <li>Follow-up that actually follows up</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Fernando Espí Forcén, MD, PhD · Belmont, Massachusetts</span>
+    <span>If you're in crisis, call or text <a href="tel:988">988</a>, or dial 911.</span>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var pages = { home:'page-home', experience:'page-experience', publications:'page-publications', podcast:'page-podcast', contact:'page-contact' };
+
+    function showPage(key){
+      if(!pages[key]) key = 'home';
+      var all = document.querySelectorAll('.page');
+      for(var i=0;i<all.length;i++){ all[i].classList.remove('active'); }
+      document.getElementById(pages[key]).classList.add('active');
+      var links = document.querySelectorAll('nav.tabs a');
+      for(var j=0;j<links.length;j++){
+        links[j].classList.toggle('active', links[j].getAttribute('data-nav') === key);
+      }
+      try{ window.scrollTo(0,0); }catch(err){}
+    }
+
+    function currentKey(){
+      var h = '';
+      try{ h = (window.location.hash || '').replace('#',''); }catch(err){}
+      return h || 'home';
+    }
+
+    document.addEventListener('click', function(e){
+      var link = e.target.closest ? e.target.closest('[data-nav]') : null;
+      if(!link) return;
+      e.preventDefault();
+      var key = link.getAttribute('data-nav');
+      showPage(key); /* switch first, so the tab always works */
+      try{ window.location.hash = key; }catch(err){} /* hash update is best-effort */
+    });
+
+    window.addEventListener('hashchange', function(){ showPage(currentKey()); });
+
+    /* run now if the DOM is ready, otherwise wait for it */
+    if(document.readyState === 'loading'){
+      document.addEventListener('DOMContentLoaded', function(){ showPage(currentKey()); });
+    } else {
+      showPage(currentKey());
+    }
+  })();
+</script>
+
+</body>
+</html>
